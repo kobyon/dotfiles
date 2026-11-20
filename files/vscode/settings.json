@@ -56,7 +56,7 @@
     "git.confirmSync": false,
     "explorer.confirmDragAndDrop": false,
     "database-client.autoSync": false,
-    "workbench.secondarySideBar.defaultVisibility": "visible",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
     "chat.viewSessions.orientation": "stacked",
     "chat.mcp.gallery.enabled": true,
     "chat.remoteAgentHosts": [],
@@ -78,5 +78,6 @@
         "markdown": false,
         "scminput": false
     },
-    "qwen-code.provider": "api-key"
+    "qwen-code.provider": "api-key",
+    "window.confirmSaveUntitledWorkspace": false
 }
