@@ -1,6 +1,6 @@
 ---
 name: dotfiles
-description: Manage and document the user's Linux desktop and dotfiles. Use this whenever the user mentions niri (config, keybinds, workspaces, monitors, the help overlay), DankMaterialShell / DMS (bar, widgets, settings, dms ipc), keyboard layouts (us-no / Norwegian, æøå), the HHKB keyboard (Fn keys, DIP switches, media keys), mouse or input settings, or syncing/committing config files to the dotfiles repo — even if they just say "my desktop", "the bar", "a shortcut" or "my keyboard".
+description: Manage and document the user's Linux desktop and dotfiles. Use this whenever the user mentions niri (config, keybinds, workspaces, monitors, the help overlay), DankMaterialShell / DMS (bar, widgets, settings, dms ipc), keyboard layouts (us-no / Norwegian, æøå), the HHKB keyboard (Fn keys, DIP switches, media keys), mouse or input settings, installing system-level/user-scope MCP servers for Claude Code (e.g. Grafana MCP), suspend/resume or sleep problems on the laptop (system-level workarounds, `just system`), or syncing/committing config files to the dotfiles repo — even if they just say "my desktop", "the bar", "a shortcut" or "my keyboard".
 ---
 
 # dotfiles
@@ -16,6 +16,9 @@ Read only the reference you need:
 | Every keybind + the modifier scheme | `references/niri-keybinds.md` |
 | DMS: generated files, settings, IPC, widgets | `references/dankshell.md` |
 | HHKB keyboard, Fn layer, us-no xkb layout | `references/hhkb.md` (manual: `references/hhkb-manual.pdf`) |
+| System-level (user-scope) MCP servers for Claude Code, env files for secrets | `references/mcp.md` |
+| Alacritty + Neovim, system clipboard | `references/terminal.md` |
+| Suspend/resume hangs on the EliteBook, sleep hooks, `just system` | `references/suspend.md` |
 
 ## Workflow for changes
 
