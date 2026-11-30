@@ -83,6 +83,7 @@ export PATH="$PATH:$(find ~/.local/bin -type d | paste -sd ':' -)"
 [ -d /usr/local/go/bin ] && export PATH=${PATH}:/usr/local/go/bin # GO
 [ -d "${CARGO_HOME}/bin" ] && export PATH="${PATH}:${CARGO_HOME}/bin" # Rust / Cargo
 [ -e "${XDG_DATA_HOME}/cargo/env" ] && . "${XDG_DATA_HOME}/cargo/env"
+[ -d "$HOME/.rd/bin" ] && export PATH="${PATH}:$HOME/.rd/bin" # Rancher Desktop
 [ -d "$HOME/.lmstudio/bin" ] && export PATH="${PATH}:$HOME/.lmstudio/bin" # LM Studio
 # Node: put nvm's default version on PATH without sourcing nvm.sh (slow); zsh lazy-loads nvm itself
 for _node_bin in "$NVM_DIR/versions/node/v$(cat "$NVM_DIR/alias/default" 2>/dev/null)"*/bin; do
