@@ -12,7 +12,7 @@ DMS v2.0.0 draws the bar, launcher, control centre, lock screen, and so on. It r
     - If DMS writes `options "grp:win_space_toggle"`, Super+Space both switches layout and opens the launcher.
     
     Both have happened before. The fix is to clear the keyboard-layout options in DMS settings.
-  - `binds.kdl`: `Mod+Return` → alacritty. `windowrules.kdl`: DMS's own windows open floating.
+  - `binds.kdl`: `Mod+Return` → alacritty on some machines; on others it stays empty. `config.kdl` binds `Mod+Return` itself, so it never depends on DMS (the duplicate check will list `mod+return` when DMS does write it; same action, harmless). `windowrules.kdl`: DMS's own windows open floating.
 - When DMS writes them: `input.kdl` is regenerated **every time DMS starts** (`NiriService.qml`, `Component.onCompleted`), and `outputs.kdl` when displays change in DMS settings.
 - `~/.config/niri/dms/` is **local to each machine and not tracked** (it's gitignored inside the linked niri folder). `config.kdl` uses `include optional=true "dms/….kdl"`, so niri still loads on a fresh machine before DMS has generated them.
 - Open the settings window: `dms ipc call settings open` or `dms ipc call settings openWith <tab>`.

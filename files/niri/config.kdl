@@ -340,6 +340,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+Return hotkey-overlay-title=null { spawn "alacritty"; } // also in dms/binds.kdl on some machines; kept here so it never depends on DMS
     Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+D { spawn "fuzzel"; }
     // Default apps come from xdg (~/.config/mimeapps.list), so changing the default needs no edit here.

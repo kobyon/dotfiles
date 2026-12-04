@@ -53,6 +53,9 @@
 - name: Install desktop packages
   ansible.builtin.include_tasks: install_desktop_packages.yaml
 
+- name: Install udev rules
+  ansible.builtin.include_tasks: install_udev_rules.yaml
+
 - name: Install the desktop shell
   ansible.builtin.include_tasks: desktop_shell.yaml
   when: desktop_shell | default('', true) | length > 0

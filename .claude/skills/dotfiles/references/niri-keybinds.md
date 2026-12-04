@@ -116,7 +116,7 @@ On "action" keys (F, R, V, S, −/=), `Shift` gives a stronger or alternate vari
 | `Super+T`            | Terminal (alacritty)                            |
 | `Super+B`            | Default web browser                             |
 | `Super+E`            | Default file manager (opens your home folder)   |
-| `Super+Return`       | Terminal (alacritty, from DMS)                  |
+| `Super+Return`       | Terminal (alacritty)                            |
 | `Super+Q`            | Close the window                                |
 | `Super+Alt+H`        | Show the shortcut overview (both layouts)       |
 | `Super+Shift+/`      | Show the shortcut overview (us-no layout only)  |
@@ -176,5 +176,5 @@ The HHKB handles `Fn` itself and never sends it to the computer, so only the Fn 
 `Super+B` and `Super+E` don't name a program: they ask xdg for the current default, so changing the default needs no niri edit.
 
 - Browser: `xdg-settings get default-web-browser` (now Brave). Change: `xdg-settings set default-web-browser <app>.desktop`.
-- File manager: the handler for `inode/directory`, `xdg-mime query default inode/directory` (now Thunar). Change: `xdg-mime default <app>.desktop inode/directory`.
+- File manager: the handler for `inode/directory`, `xdg-mime query default inode/directory` (now Thunar). Change: `xdg-mime default <app>.desktop inode/directory`. If `mimeapps.list` has no entry, xdg picks any app that claims `inode/directory` (on cachy it was zathura-cb, so `Super+E` seemed to do nothing). `mimeapps.list` isn't in the repo; `just apply` installs Thunar and xdg-utils (`desktop_packages`) and sets Thunar as the `inode/directory` default when it isn't already.
 - Both are stored in `~/.config/mimeapps.list` (under `[Default Applications]`). The app names are `.desktop` files in `/usr/share/applications` or `~/.local/share/applications`.

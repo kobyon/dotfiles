@@ -12,7 +12,7 @@ Version 26.04. Config: `~/.config/niri/config.kdl`. All keybinds are listed in `
   include optional=true "dms/binds.kdl"
   include optional=true "dms/input.kdl"
   ```
-  Later wins (DMS `binds.kdl` only adds `Mod+Return`). Inside `input`, most fields merge one by one, but a whole `xkb { }` block **replaces** an earlier one. If DMS ever writes `xkb { … }` into `dms/input.kdl`, your `layout "us-no,no"` disappears. See `dankshell.md`.
+  Later wins (DMS `binds.kdl`, when not empty, only adds `Mod+Return`, which config.kdl also binds). Inside `input`, most fields merge one by one, but a whole `xkb { }` block **replaces** an earlier one. If DMS ever writes `xkb { … }` into `dms/input.kdl`, your `layout "us-no,no"` disappears. See `dankshell.md`.
 - `binds` is laid out by the modifier scheme: navigate, then move (Shift), monitors (Ctrl), workspace (Alt). Each letter bind comes first and carries the `hotkey-overlay-title`. Arrow/Page/Home/End fallbacks follow without titles.
 - Where new binds go: app launchers next to `Mod+T` / `Mod+Space` near the top of `binds`; media and hardware keys (`XF86…`) in the media block below; window and layout actions in the section their modifier belongs to. Give every bind the user should discover a `hotkey-overlay-title`.
 - Free keys: run `dms keybinds show niri`, or grep the binds, before choosing. As of 2026-10, the free letters with plain Super include `A`, `G`, `N`, `P`, `S`, `X`, `Y`, `Z` (`B` = browser, `E` = file manager). Re-check, since the user changes binds.
@@ -58,5 +58,6 @@ Launch the user's default app through xdg instead of naming a program, so the bi
 ## Input
 
 - Keyboard: `layout "us-no,no"` (custom us-no first), `numlock`. DMS adds `track-layout "global"` and `repeat-rate 40`.
-- Mouse: `accel-profile "flat"` (no acceleration) and `accel-speed -0.1`, set in config.kdl. DMS also writes `accel-speed`/`accel-profile` from its settings, and its include is loaded last, so a change in the DMS settings window wins.
+- Mouse: owned by DMS (`mouseAccelProfile`/`mouseAccelSpeed` in `~/.config/dms/settings.json`, currently flat, -0.3). DMS writes only `mouse { }` to `dms/input.kdl`; config.kdl sets no pointer settings.
+- **Mouse settings ignored?** Check the device: `udevadm info /dev/input/eventN | grep ID_INPUT_`. If `ID_INPUT_TRACKBALL=1`, niri uses its `trackball { }` section, which DMS doesn't write. The Compx 2.4G receiver (25a7:fa61, used by many cheap mice) is listed as a trackball in systemd's `70-mouse.hwdb`. `files/udev/71-compx-mouse.rules` clears that flag, installed by `tasks/install_udev_rules.yaml` (`just apply`, sudo). For another mislabelled mouse, add its vendor/product IDs to that rule. Find a device's event number in `/proc/bus/input/devices`.
 - Touchpad (DMS): tap, natural-scroll, dwt.

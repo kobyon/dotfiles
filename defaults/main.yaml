@@ -6,7 +6,7 @@ dotfiles_files: "{{ role_path }}/files"
 # Comment out (leave undefined) to skip the desktop shell entirely.
 desktop_shell: dux-shell
 # Remove the shells that are not selected (only noctalia is supported so far)
-desktop_shell_prune: false
+desktop_shell_prune: true
 
 # Removed with pacman when pruning noctalia (noctalia-qs is its quickshell fork)
 noctalia_packages:
@@ -18,11 +18,16 @@ dux_shell_packages:
   - dms-shell
   - matugen
 
-# Programs the niri config binds keys to (Mod+T, Mod+D, brightness keys) and EDITOR.
+# The compositor itself (not every CachyOS install ships it), plus the programs the
+# niri config binds keys to (Mod+T, Mod+D, Mod+E, brightness keys) and EDITOR.
 # Already installed ones are left alone.
 desktop_packages:
+  - niri
+  - xwayland-satellite
   - alacritty
   - fuzzel
+  - thunar
+  - xdg-utils
   - brightnessctl
   - neovim
 
