@@ -1,0 +1,17 @@
+---
+- name: Install udev rules
+  ansible.builtin.copy:
+    src: "{{ dotfiles_files }}/udev/"
+    dest: /etc/udev/rules.d/
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  register: _udev_rules
+
+- name: Reload udev rules and re-trigger input devices
+  ansible.builtin.shell:
+    cmd: udevadm control --reload && udevadm trigger --subsystem-match=input --action=change
+  become: true
+  when: _udev_rules.changed
+  changed_when: true

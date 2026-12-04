@@ -1,0 +1,7 @@
+# The "Compx 2.4G Receiver" (USB 25a7:fa61) is shared by many cheap wireless
+# mice. systemd's 70-mouse.hwdb lists that ID as the ProtoArc EM01 trackball and
+# sets ID_INPUT_TRACKBALL=1, so niri applies its `trackball {}` section and
+# ignores the `mouse {}` settings DMS writes. Clear the flag so it is a plain mouse.
+# Must sort after 70-mouse.rules (which imports the hwdb). Installed to
+# /etc/udev/rules.d by tasks/install_udev_rules.yaml.
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="25a7", ATTRS{idProduct}=="fa61", ENV{ID_INPUT_TRACKBALL}=""
