@@ -1,4 +1,14 @@
 ---
+# noctalia-qs provides quickshell, which dms-shell (dux-shell) depends on, so pacman
+# refuses to remove it outright. Swap it for the real quickshell first:
+# --ask=4 auto-answers "yes" to pacman's "remove conflicting package?" question.
+- name: Replace noctalia-qs with quickshell
+  community.general.pacman:
+    name: quickshell
+    state: present
+    extra_args: --ask=4
+  become: true
+
 # Settings in ~/.config/noctalia are left alone
 - name: Uninstall noctalia packages
   community.general.pacman:

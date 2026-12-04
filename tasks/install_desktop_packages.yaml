@@ -4,3 +4,15 @@
     name: "{{ desktop_packages }}"
     state: present
   become: true
+
+# Mod+E runs `xdg-open ~`. Without an inode/directory default, xdg picks any app
+# that claims folders (zathura-cb on cachy), so pin Thunar.
+- name: Check the default file manager
+  ansible.builtin.command: xdg-mime query default inode/directory
+  register: _file_manager
+  changed_when: false
+
+- name: Make Thunar the default file manager
+  ansible.builtin.command: xdg-mime default thunar.desktop inode/directory
+  when: _file_manager.stdout != "thunar.desktop"
+  changed_when: true
