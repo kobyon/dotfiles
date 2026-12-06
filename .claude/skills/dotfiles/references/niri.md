@@ -55,6 +55,12 @@ grep -hE '^\s*(Mod|Super|Alt|Ctrl|Shift|Print|XF86)\S*\s' ~/.config/niri/config.
 
 Launch the user's default app through xdg instead of naming a program, so the bind follows the default: browser `gtk-launch "$(xdg-settings get default-web-browser)"`, file manager `xdg-open ~` (handler for `inode/directory`). Defaults live in `~/.config/mimeapps.list`; see the "Default apps" section in `niri-keybinds.md`.
 
+## Look
+
+- Focus ring is on (yellow `#ffd75f`, width 4); border and shadow are off. niri draws the ring as a solid rectangle *behind* the window, so a translucent window (e.g. Alacritty with `opacity < 1`) gets a yellow tint over it. `prefer-no-csd` makes niri draw it around windows that drop their decorations instead.
+- `prefer-no-csd` is on: apps that support server-side decorations drop their title bars (niri draws none). GTK/libadwaita apps keep their header bars, since GTK ignores this.
+- DMS also writes `dms/colors.kdl`, `layout.kdl`, `alttab.kdl`, `cursor.kdl`, `wpblur.kdl`, but `config.kdl` doesn't include them, so they have no effect.
+
 ## Input
 
 - Keyboard: `layout "us-no,no"` (custom us-no first), `numlock`. DMS adds `track-layout "global"` and `repeat-rate 40`.

@@ -4,6 +4,7 @@
 
 - `~/.config/alacritty/alacritty.toml` is **not tracked** (plain folder, not linked). It imports `dank-theme.toml`, which DMS generates; don't edit that file.
 - Shell: `/usr/bin/zsh -l`.
+- Window: fully opaque (no `opacity` line) and `decorations = "None"` (no title bar).
 - OSC 52 copy is on by default (`terminal.osc52 = "OnlyCopy"`), so a program in the terminal (including nvim over SSH) can write to the system clipboard. No config needed.
 
 ## Neovim
