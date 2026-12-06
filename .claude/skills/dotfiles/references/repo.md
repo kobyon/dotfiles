@@ -50,7 +50,7 @@ Not tracked on purpose, because they differ per computer: DMS settings (`~/.conf
 
 ## Branches and commits
 
-- `feat-niri` is the base of the new layout. `main`, `host-cachyos` and `main-docker` still have the old layout.
+- `main` is the only working branch (new layout). `origin/feat-docker-image` is kept on purpose: it has unmerged work (Docker image build). Other branches were cleaned up 2026-12-06.
 - Commit messages: conventional style, `type(scope): summary`, e.g. `feat(niri): …`, `fix(ssh): …`, `chore(ansible): …`. Scope = the program; use `dotfiles` for role changes.
 - End every commit message with the org trailer: `Co-Authored-By: Bifrost <bifrost@upheads.no>`.
 - Only commit or push when the user asks.
