@@ -17,6 +17,7 @@ noctalia_packages:
 dux_shell_packages:
   - dms-shell
   - matugen
+  - cava
 
 # The compositor itself (not every CachyOS install ships it), plus the programs the
 # niri config binds keys to (Mod+T, Mod+D, Mod+E, brightness keys) and EDITOR.
