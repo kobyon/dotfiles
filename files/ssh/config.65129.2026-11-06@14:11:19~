@@ -1,0 +1,18 @@
+################################################################
+# DO NOT EDIT - Managed by ansible!
+#
+# Host            : localhost (localhost)
+# Deployed by     : localhost
+# Ansible version : 2.20.1
+# Playbook path   : playbooks/ssh-config.yaml
+# Play            : Generate SSH config from inventory
+# Host groups     : []
+#
+# DO NOT EDIT - Managed by ansible!
+################################################################
+
+Include /home/oliver.sakkestad/.ssh/inventory/*.conf
+
+Host jmp
+	Hostname jmp-ext.teknograd.no
+	User oliver

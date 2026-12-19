@@ -1,0 +1,26 @@
+# no88463
+Host no88463v-ops ops
+	Hostname 10.130.230.10
+	ProxyJump jmp
+	User ctrl
+	ForwardAgent yes
+
+Host no88463v-node001 node1 node001
+	Hostname 10.130.230.11
+	User ctrl
+	ProxyJump jmp
+
+Host no88463v-node002 node2 node002
+	Hostname 10.130.230.12
+	ProxyJump jmp
+	User ctrl
+
+Host no88463v-node003 node3 node003
+	Hostname 10.130.230.13
+	ProxyJump jmp
+	User ctrl
+
+Host no88463v-node004 node4 node004
+	Hostname 10.130.230.14
+	ProxyJump no88463v-node003 # Not reachable from jmp directly, hop via node003
+	User ctrl

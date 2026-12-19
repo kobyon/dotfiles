@@ -16,3 +16,14 @@ files/shell/zsh/.zsh_history
 files/shell/zsh/.zshrc.pre-oh-my-zsh
 # contains personal emails, kept local
 files/git/SSH_*_SETUP.md
+
+# SSH: private keys, machine-specific files, and inventory stay local
+files/ssh/id_rsa
+files/ssh/id_rsa.pub
+files/ssh/up-linux-oliver
+files/ssh/inventory/
+files/ssh/known_hosts
+files/ssh/known_hosts.old
+files/ssh/authorized_keys
+files/ssh/config
+files/ssh/.gitignore

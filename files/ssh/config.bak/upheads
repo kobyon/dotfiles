@@ -1,0 +1,114 @@
+Host jmp-*
+	ProxyJump jmp
+
+# no12829 - Upheads Internt
+Host nextcloud002
+	Hostname 10.106.30.181
+	User administrator
+
+Host pve-konsulent
+	Hostname 10.115.58.11
+	User root
+
+# Upheads Infra / NO99123 / t7d
+Host jmp
+	Hostname jmp-ext.teknograd.no
+	User oliver
+	ForwardAgent yes
+	AddKeysToAgent yes
+	IdentityFile ~/.ssh/id_rsa
+
+Host no99123v-ftp003 ftp ftp003
+	Hostname 188.94.217.25
+	User oliveradm
+	ProxyJump jmp
+
+Host puptest
+	Hostname 188.94.219.142
+	User upheads
+	ProxyJump jmp
+
+Host pup005
+	Hostname 188.94.219.141
+	User upheads
+	ProxyJump jmp
+    LocalForward 8081 127.0.0.1:8080
+
+Host pup004 puppet
+	User oliver
+	Hostname puppet
+	ProxyJump jmp
+    LocalForward 8081 127.0.0.1:8080
+
+Host pup006
+	Hostname 45.140.2.131
+	User teknograd
+	ProxyJump jmp
+	LocalForward 8088 127.0.0.1:8088
+    LocalForward 8081 127.0.0.1:8080
+	LocalForward 5432 127.0.0.1:5432
+
+Host testipa01
+	User oliveradm
+	Hostname 10.113.195.110
+	ProxyJump jmp
+
+Host testipa02
+	User oliveradm
+	Hostname 10.113.131.110
+	ProxyJump jmp
+
+# Kunder
+Host gullfunn
+	Hostname 185.73.27.191
+	User admupheads
+
+Host jws-web
+	Hostname 45.140.0.73
+	User upheadsadmin
+
+Host NL-UBN-01
+	Hostname 10.86.1.210
+	User administrator
+
+Host NL-IOT-02
+	Hostname 10.86.3.42
+	User admupheads
+Host NL-IOT-04
+	Hostname 10.86.3.44
+	User admupheads
+
+Host hydrawell-wg01
+	Hostname 13.70.193.119
+	User upadmin
+
+## Coretrek
+Host 12114v-su-vwhm001
+	Hostname 45.140.1.32
+	User upheads
+
+Host su-vwhm001
+	Hostname 45.140.1.32
+	User upheads
+
+Host miranda
+	Hostname 77.241.100.169
+	User root
+	HostKeyAlgorithms +ssh-rsa
+	PubkeyAcceptedAlgorithms +ssh-rsa
+
+Host europa
+	Hostname 77.241.100.187
+	User root
+	#HostKeyAlgorithms +ssh-rsa,ssh-dss
+
+Host oberon
+	Hostname 77.241.100.188
+	User root
+
+Host ariel
+	Hostname 77.241.100.177
+	User root
+	HostKeyAlgorithms +ssh-rsa
+	PubkeyAcceptedAlgorithms +ssh-rsa
+	ProxyJump miranda

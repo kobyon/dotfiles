@@ -1,0 +1,37 @@
+Host t9n-*
+	ProxyJump sakkenix.cloud
+
+Host 192.168.84.221 192.168.84.222 192.168.84.223
+   KexAlgorithms +diffie-hellman-group1-sha1
+   PubkeyAcceptedKeyTypes=+ssh-rsa
+   HostKeyAlgorithms=+ssh-rsa
+
+Host sakkenix.cloud
+	User ctrl
+	Port 61922
+	LocalForward 8006 192.168.84.49:8006
+	LocalForward 8007 192.168.84.50:8006
+	LocalForward 5001 192.168.84.90:5001
+	LocalForward 10443 192.168.84.91:10443
+	LocalForward 10080 192.168.84.91:443
+	LocalForward 8080 192.168.84.60:8080
+
+Host bazzite bazite
+	User ctrl
+	Hostname 192.168.84.99
+
+Host t9n-pve99 pve pve99
+	User root
+	Hostname 192.168.84.50
+
+Host t9n-boris boris
+	User root
+	Hostname 192.168.84.49
+
+# vs4
+
+Host vs4-*
+	User ctrl
+
+Host vs4-ops002
+	Hostname 10.115.58.50

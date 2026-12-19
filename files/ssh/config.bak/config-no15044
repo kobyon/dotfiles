@@ -1,0 +1,4 @@
+Host kes08 jmp-kes08
+	Hostname kes08
+	User oliver
+    ProxyJump jmp

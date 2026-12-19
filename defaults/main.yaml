@@ -57,6 +57,7 @@ dotfiles_links:
   - { src: vscode/settings.json, dest: .local/share/vscode/user-data/User/settings.json }
   - { src: vscode/mcp.json, dest: .local/share/vscode/user-data/User/mcp.json }
   - { src: "{{ role_path }}/.claude/skills/dotfiles", dest: .config/claude/skills/dotfiles }
+  - { src: ssh, dest: .ssh }
 
 # Cloned if missing, never updated. They land inside the linked shell folder (gitignored).
 dotfiles_git_repos:

@@ -1,0 +1,61 @@
+# Hosts on proxmox server t9n-pve99
+
+Host plex
+    Hostname 192.168.84.98
+
+Host t9n-finna finna
+    User root
+    Hostname 192.168.84.38
+	LocalForward 5431 localhost:5432
+
+Host prowlarr
+    Hostname 192.168.84.96
+
+Host sonarr
+    Hostname 192.168.84.89
+
+Host radarr
+    Hostname 192.168.84.78
+
+Host openwebui
+    Hostname 192.168.84.27
+
+Host prometheus
+    Hostname 192.168.84.35
+
+Host graf
+    Hostname 192.168.84.36
+
+Host ops001
+    Hostname 192.168.84.81
+
+Host t9n-docker142 docker142 docker
+	User root
+    Hostname 192.168.84.48
+
+Host t9n-dfbox253
+	User root
+    Hostname 192.168.84.39
+
+Host t9n-netbox004 t9n-netbox netbox
+	User ctrl
+    Hostname 192.168.84.33
+
+Host t9n-wireguard307
+    Hostname 192.168.84.86
+    User root
+
+Host t9n-proxy306
+    User root
+    Hostname 192.168.84.79
+
+Host t9n-wireguard307
+    Hostname 192.168.84.86
+
+Host t9n-aiops308 t9n-aiops aiops
+	User root
+	Hostname 192.168.84.82
+
+Host t9n-k8s-cp348:
+    User ctrl
+    Hostname 192.168.84.92
